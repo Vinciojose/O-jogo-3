@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrasilSim MVP - Simulador Estadual Brasileiro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .state-info {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .state-info h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .indicators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .indicator {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .indicator h4 {
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        
+        .indicator .value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #4a5568;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .resource {
+            background: #edf2f7;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .resource h4 {
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+        
+        .resource .production {
+            color: #38a169;
+            font-weight: bold;
+        }
+        
+        .resource .consumption {
+            color: #e53e3e;
+            font-weight: bold;
+        }
+        
+        .decisions-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .decision {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .decision:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+        
+        .decision h4 {
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        
+        .decision p {
+            color: #4a5568;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .decision .effects {
+            font-size: 0.8em;
+            color: #718096;
+        }
+        
+        .events-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .event {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .event.ideology {
+            border-left-color: #9f7aea;
+        }
+        
+        .event.random {
+            border-left-color: #ed8936;
+        }
+        
+        .event h4 {
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        
+        .event p {
+            color: #4a5568;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+        
+        .event .meta {
+            font-size: 0.8em;
+            color: #718096;
+        }
+        
+        .ideology-info {
+            background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .ideology-scores {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .ideology-score {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #718096;
+        }
+        
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .success {
+            background: #c6f6d5;
+            color: #2f855a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .indicators-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇧🇷 BrasilSim MVP</h1>
+            <p>Simulador Estadual Brasileiro - Versão Completa</p>
+        </div>
+
+        <!-- Seção de Criação de Estado -->
+        <div class="card" id="createStateSection">
+            <h2>🏛️ Criar Novo Estado</h2>
+            <div class="grid">
+                <div class="form-group">
+                    <label for="stateName">Nome do Estado:</label>
+                    <input type="text" id="stateName" placeholder="Ex: Estado Exemplo">
+                </div>
+                <div class="form-group">
+                    <label for="stateRegion">Região:</label>
+                    <select id="stateRegion">
+                        <option value="Norte">Norte</option>
+                        <option value="Nordeste">Nordeste</option>
+                        <option value="Centro-Oeste">Centro-Oeste</option>
+                        <option value="Sudeste">Sudeste</option>
+                        <option value="Sul">Sul</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="stateGovernment">Tipo de Governo:</label>
+                    <select id="stateGovernment">
+                        <option value="Democracia">Democracia</option>
+                        <option value="República">República</option>
+                        <option value="Tecnocracia">Tecnocracia</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn" onclick="createState()">Criar Estado</button>
+            <button class="btn btn-secondary" onclick="loadExistingStates()">Carregar Estados Existentes</button>
+        </div>
+
+        <!-- Lista de Estados Existentes -->
+        <div class="card hidden" id="statesListSection">
+            <h2>📋 Estados Existentes</h2>
+            <div id="statesList"></div>
+        </div>
+
+        <!-- Seção Principal do Jogo -->
+        <div class="hidden" id="gameSection">
+            <!-- Informações do Estado -->
+            <div class="card">
+                <div class="state-info" id="stateInfo">
+                    <h3 id="currentStateName">Estado</h3>
+                    <p id="currentStateDetails">Carregando...</p>
+                </div>
+            </div>
+
+            <div class="grid">
+                <!-- Indicadores -->
+                <div class="card">
+                    <h2>📊 Indicadores Principais</h2>
+                    <div class="indicators-grid" id="indicatorsGrid">
+                        <!-- Indicadores serão carregados aqui -->
+                    </div>
+                </div>
+
+                <!-- Recursos Econômicos -->
+                <div class="card">
+                    <h2>💰 Recursos Econômicos</h2>
+                    <div class="resources-grid" id="resourcesGrid">
+                        <!-- Recursos serão carregados aqui -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <!-- Classificação Ideológica -->
+                <div class="card">
+                    <h2>🏛️ Classificação Ideológica</h2>
+                    <div class="ideology-info" id="ideologyInfo">
+                        <h3 id="ideologyClassification">Carregando...</h3>
+                        <div class="ideology-scores" id="ideologyScores">
+                            <!-- Scores ideológicos serão carregados aqui -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controles do Jogo -->
+                <div class="card">
+                    <h2>🎮 Controles</h2>
+                    <button class="btn btn-secondary" onclick="advanceCycle()">⏭️ Avançar Ciclo</button>
+                    <button class="btn" onclick="loadDecisions()">🗳️ Ver Decisões</button>
+                    <button class="btn" onclick="loadAllEvents()">📰 Ver Eventos</button>
+                    <button class="btn btn-danger" onclick="resetGame()">🔄 Novo Estado</button>
+                </div>
+            </div>
+
+            <!-- Decisões Políticas -->
+            <div class="card hidden" id="decisionsSection">
+                <h2>🗳️ Decisões Políticas Disponíveis</h2>
+                <div class="decisions-list" id="decisionsList">
+                    <!-- Decisões serão carregadas aqui -->
+                </div>
+            </div>
+
+            <!-- Histórico de Eventos -->
+            <div class="card hidden" id="eventsSection">
+                <h2>📰 Histórico de Eventos</h2>
+                <div class="events-list" id="eventsList">
+                    <!-- Eventos serão carregados aqui -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensagens -->
+        <div id="messages"></div>
+    </div>
+
+    <script src="js/mvp.js"></script>
+</body>
+</html>
+

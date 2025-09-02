@@ -1,0 +1,246 @@
+{
+  "economia": {
+    "pib_per_capita": {
+      "name": "PIB per capita",
+      "unit": "R$",
+      "min_value": 15000,
+      "max_value": 80000,
+      "initial_value": 35000,
+      "description": "Produto Interno Bruto por habitante",
+      "format": "currency"
+    },
+    "desemprego": {
+      "name": "Taxa de Desemprego",
+      "unit": "%",
+      "min_value": 3.0,
+      "max_value": 25.0,
+      "initial_value": 12.0,
+      "description": "Percentual da população ativa desempregada",
+      "format": "percentage",
+      "inverse": true
+    },
+    "inflacao": {
+      "name": "Taxa de Inflação",
+      "unit": "%",
+      "min_value": -2.0,
+      "max_value": 15.0,
+      "initial_value": 4.5,
+      "description": "Variação percentual anual dos preços",
+      "format": "percentage"
+    },
+    "arrecadacao": {
+      "name": "Arrecadação per capita",
+      "unit": "R$",
+      "min_value": 5000,
+      "max_value": 50000,
+      "initial_value": 18000,
+      "description": "Receita pública por habitante",
+      "format": "currency"
+    }
+  },
+  "educacao": {
+    "alfabetizacao": {
+      "name": "Taxa de Alfabetização",
+      "unit": "%",
+      "min_value": 70.0,
+      "max_value": 99.0,
+      "initial_value": 88.0,
+      "description": "Percentual da população alfabetizada",
+      "format": "percentage"
+    },
+    "anos_estudo": {
+      "name": "Anos de Estudo",
+      "unit": "anos",
+      "min_value": 4.0,
+      "max_value": 15.0,
+      "initial_value": 8.5,
+      "description": "Média de anos de escolaridade",
+      "format": "decimal"
+    },
+    "evasao_escolar": {
+      "name": "Taxa de Evasão Escolar",
+      "unit": "%",
+      "min_value": 1.0,
+      "max_value": 30.0,
+      "initial_value": 12.0,
+      "description": "Percentual de abandono escolar",
+      "format": "percentage",
+      "inverse": true
+    },
+    "nota_enem": {
+      "name": "Nota ENEM",
+      "unit": "pontos",
+      "min_value": 300,
+      "max_value": 800,
+      "initial_value": 520,
+      "description": "Pontuação média no ENEM",
+      "format": "integer"
+    }
+  },
+  "saude": {
+    "expectativa_vida": {
+      "name": "Expectativa de Vida",
+      "unit": "anos",
+      "min_value": 65.0,
+      "max_value": 85.0,
+      "initial_value": 75.0,
+      "description": "Anos de vida esperados ao nascer",
+      "format": "decimal"
+    },
+    "mortalidade_infantil": {
+      "name": "Mortalidade Infantil",
+      "unit": "por mil",
+      "min_value": 5.0,
+      "max_value": 50.0,
+      "initial_value": 15.0,
+      "description": "Mortes por 1000 nascimentos",
+      "format": "decimal",
+      "inverse": true
+    },
+    "cobertura_sus": {
+      "name": "Cobertura SUS",
+      "unit": "%",
+      "min_value": 60.0,
+      "max_value": 100.0,
+      "initial_value": 85.0,
+      "description": "Percentual de cobertura do SUS",
+      "format": "percentage"
+    },
+    "fila_atendimento": {
+      "name": "Fila de Atendimento",
+      "unit": "dias",
+      "min_value": 1,
+      "max_value": 180,
+      "initial_value": 30,
+      "description": "Dias médios de espera para atendimento",
+      "format": "integer",
+      "inverse": true
+    }
+  },
+  "seguranca": {
+    "homicidios": {
+      "name": "Taxa de Homicídios",
+      "unit": "por 100k",
+      "min_value": 5.0,
+      "max_value": 80.0,
+      "initial_value": 25.0,
+      "description": "Homicídios por 100 mil habitantes/ano",
+      "format": "decimal",
+      "inverse": true
+    },
+    "crimes_patrimoniais": {
+      "name": "Crimes Patrimoniais",
+      "unit": "por 100k",
+      "min_value": 200,
+      "max_value": 3000,
+      "initial_value": 1200,
+      "description": "Crimes patrimoniais por 100 mil habitantes/ano",
+      "format": "integer",
+      "inverse": true
+    },
+    "efetivo_policial": {
+      "name": "Efetivo Policial",
+      "unit": "por 100k",
+      "min_value": 150,
+      "max_value": 600,
+      "initial_value": 300,
+      "description": "Policiais por 100 mil habitantes",
+      "format": "integer"
+    },
+    "confianca_policia": {
+      "name": "Confiança na Polícia",
+      "unit": "%",
+      "min_value": 20.0,
+      "max_value": 80.0,
+      "initial_value": 45.0,
+      "description": "Percentual de confiança na polícia",
+      "format": "percentage"
+    }
+  },
+  "governanca": {
+    "corrupcao": {
+      "name": "Índice de Integridade",
+      "unit": "0-100",
+      "min_value": 0,
+      "max_value": 100,
+      "initial_value": 50,
+      "description": "Índice de integridade (0=corrupto, 100=íntegro)",
+      "format": "integer"
+    },
+    "qualidade_gestao": {
+      "name": "Qualidade da Gestão",
+      "unit": "0-10",
+      "min_value": 0.0,
+      "max_value": 10.0,
+      "initial_value": 5.5,
+      "description": "Nota da qualidade da gestão pública",
+      "format": "decimal"
+    }
+  },
+  "infraestrutura": {
+    "agua_potavel": {
+      "name": "Acesso à Água Potável",
+      "unit": "%",
+      "min_value": 60.0,
+      "max_value": 100.0,
+      "initial_value": 85.0,
+      "description": "Percentual de domicílios com água potável",
+      "format": "percentage"
+    },
+    "esgoto_tratado": {
+      "name": "Esgoto Tratado",
+      "unit": "%",
+      "min_value": 30.0,
+      "max_value": 100.0,
+      "initial_value": 65.0,
+      "description": "Percentual de esgoto tratado",
+      "format": "percentage"
+    },
+    "energia_eletrica": {
+      "name": "Acesso à Energia Elétrica",
+      "unit": "%",
+      "min_value": 80.0,
+      "max_value": 100.0,
+      "initial_value": 95.0,
+      "description": "Percentual de domicílios com energia elétrica",
+      "format": "percentage"
+    },
+    "vias_urbanas_boas": {
+      "name": "Vias Urbanas em Bom Estado",
+      "unit": "%",
+      "min_value": 20.0,
+      "max_value": 90.0,
+      "initial_value": 55.0,
+      "description": "Percentual de vias urbanas em bom estado",
+      "format": "percentage"
+    },
+    "internet_banda_larga": {
+      "name": "Internet Banda Larga",
+      "unit": "%",
+      "min_value": 30.0,
+      "max_value": 95.0,
+      "initial_value": 70.0,
+      "description": "Percentual de domicílios com banda larga",
+      "format": "percentage"
+    },
+    "transporte_publico": {
+      "name": "Cobertura Transporte Público",
+      "unit": "%",
+      "min_value": 20.0,
+      "max_value": 90.0,
+      "initial_value": 60.0,
+      "description": "Percentual de cobertura do transporte público",
+      "format": "percentage"
+    },
+    "urbanizacao": {
+      "name": "Taxa de Urbanização",
+      "unit": "%",
+      "min_value": 40.0,
+      "max_value": 100.0,
+      "initial_value": 75.0,
+      "description": "Percentual da população urbana",
+      "format": "percentage"
+    }
+  }
+}
+

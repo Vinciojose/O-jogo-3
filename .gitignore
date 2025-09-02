@@ -1,0 +1,92 @@
+# BrasilSim MVP - Arquivos a serem ignorados pelo Git
+
+# Ambiente virtual Python
+venv/
+env/
+.venv/
+.env/
+
+# Arquivos de configuração local
+.env
+config.local.py
+
+# Banco de dados SQLite
+*.db
+*.sqlite
+*.sqlite3
+src/data/*.db
+src/data/*.sqlite
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Logs
+*.log
+logs/
+src/logs/
+
+# Arquivos temporários
+*.tmp
+*.temp
+.tmp/
+.temp/
+
+# Arquivos do sistema
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Arquivos de backup
+*.bak
+*.backup
+*.old
+
+# Arquivos de upload (se houver)
+uploads/
+static/uploads/
+
+# Certificados SSL
+*.pem
+*.key
+*.crt
+
+# Arquivos de configuração específicos do servidor
+nginx.conf
+apache.conf
+gunicorn.conf.py
+
+# Arquivos de deploy
+.deploy/
+deploy.sh
+
